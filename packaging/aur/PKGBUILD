@@ -14,7 +14,7 @@ optdepends=('plasma-workspace: the panel widget with AI usage and crash history'
             'konsole: a terminal for the diagnosis')
 install=lili-crash.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('af47b6b4655938276abd5eb187d1f8dd505fba6cd1d20e607f5feb58fd19a01b')
+sha256sums=('9c9be6fd6eadd3ba63ff33bb9d7f68f6ae9988da3e7222e73bba93a3ca2a2f35')
 
 build() {
   cd "$pkgname-$pkgver"

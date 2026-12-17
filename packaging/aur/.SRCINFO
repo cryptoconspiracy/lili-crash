@@ -1,6 +1,6 @@
 pkgbase = lili-crash
 	pkgdesc = Find out why a program closed by itself: crash notifications with a one-click AI diagnosis
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/cryptoconspiracy/lili-crash
 	install = lili-crash.install
@@ -17,7 +17,7 @@ pkgbase = lili-crash
 	optdepends = libayatana-appindicator: the tray icon on desktops other than KDE Plasma
 	optdepends = python-gobject: the tray icon on desktops other than KDE Plasma
 	optdepends = konsole: a terminal for the diagnosis
-	source = lili-crash-0.6.1.tar.gz::https://github.com/cryptoconspiracy/lili-crash/archive/refs/tags/v0.6.1.tar.gz
-	sha256sums = af47b6b4655938276abd5eb187d1f8dd505fba6cd1d20e607f5feb58fd19a01b
+	source = lili-crash-0.6.2.tar.gz::https://github.com/cryptoconspiracy/lili-crash/archive/refs/tags/v0.6.2.tar.gz
+	sha256sums = 9c9be6fd6eadd3ba63ff33bb9d7f68f6ae9988da3e7222e73bba93a3ca2a2f35
 
 pkgname = lili-crash
