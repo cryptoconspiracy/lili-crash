@@ -1,3 +1,9 @@
+lili-crash (0.6.2-1) unstable; urgency=medium
+
+  * Show the model download speed, averaged over the last 3 seconds
+
+ -- Dan B <unknown@cryptoconspiracy.io>  Thu, 17 Dec 2026 00:00:45 -0300
+
 lili-crash (0.6.1-1) unstable; urgency=medium
 
   * Wake an internal panel that returns without an image, integrate AppImages, and name crashes after the right app

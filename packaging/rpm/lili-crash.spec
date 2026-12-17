@@ -1,5 +1,5 @@
 Name:           lili-crash
-Version:        0.6.1
+Version:        0.6.2
 Release:        1%{?dist}
 Summary:        Find out why a program closed by itself, with a one-click AI diagnosis
 License:        MIT
@@ -70,6 +70,9 @@ rm -f %{buildroot}%{_datadir}/licenses/%{name}/LICENSE
 %{_datadir}/plasma/plasmoids/lili/
 
 %changelog
+* Thu Dec 17 2026 Dan B <unknown@cryptoconspiracy.io> - 0.6.2-1
+- Show the model download speed, averaged over the last 3 seconds
+
 * Tue Nov 24 2026 Dan B <unknown@cryptoconspiracy.io> - 0.6.1-1
 - Wake an internal panel that returns without an image, integrate AppImages, and name crashes after the right app
 
