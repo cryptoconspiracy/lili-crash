@@ -1250,6 +1250,9 @@ def launch_agent(title, prompt, *, installing=False):
 
 
 LOCAL_MODEL = "qwen3.5:4b"
+# The pull API streams progress irregularly. Keep a short, recent window so a
+# stalled connection is reflected promptly instead of being hidden by its fast start.
+PULL_SPEED_WINDOW_SECONDS = 3
 # Ollama gives cards under 24 GB a 4k window, and OpenCode needs 64k, so Lili keeps
 # its own copy of the model with the bigger window. It shares the weights, not a copy.
 LOCAL_CONTEXT = 65536
@@ -1275,6 +1278,28 @@ def local_model(settings):
 def local_model_name(settings):
     profile = hashlib.sha256(LOCAL_SYSTEM.encode()).hexdigest()[:8]
     return "lili-" + re.sub(r"[^a-z0-9._-]", "-", local_model(settings).lower()) + "-" + profile
+
+
+def pull_speed(samples, completed, now):
+    """Record an Ollama pull update and return its recent bytes/second rate.
+
+    ``samples`` is deliberately owned by the caller: a pull can have several
+    layers, each with its own byte counter, so its history must reset with the
+    layer.
+    """
+    samples.append((now, completed))
+    cutoff = now - PULL_SPEED_WINDOW_SECONDS
+    while len(samples) > 1 and samples[1][0] <= cutoff:
+        samples.pop(0)
+    start, initial = samples[0]
+    elapsed = now - start
+    return (completed - initial) / elapsed if elapsed > 0 else None
+
+
+def speed_text(bytes_per_second):
+    if bytes_per_second >= 1_000_000:
+        return f"{bytes_per_second / 1_000_000:.1f} MB/s"
+    return f"{bytes_per_second / 1_000:.1f} kB/s"
 
 
 # Commands that only read what a diagnosis needs run without asking; anything else
@@ -1382,12 +1407,20 @@ def local_setup():
         step(_("Downloading {model}; this happens once").format(model=model))
         with ollama(settings, "/api/pull", {"model": model}, timeout=None) as r:
             shown = ""
+            samples, layer = [], None
             for line in r:
                 event = json.loads(line)
                 if event.get("error"):
                     sys.exit(event["error"])
                 done, total = event.get("completed"), event.get("total")
                 text = f"{event.get('status', '')} {100 * done // total}%" if done and total else event.get("status", "")
+                digest = event.get("digest")
+                if digest != layer:
+                    samples, layer = [], digest
+                if done is not None and total:
+                    speed = pull_speed(samples, done, time.monotonic())
+                    if speed is not None:
+                        text += f"  {speed_text(speed)}"
                 if text != shown:
                     print(f"\r   {text:<60}", end="", flush=True)
                     shown = text
